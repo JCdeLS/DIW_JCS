@@ -1,0 +1,105 @@
+/* Modern Reset básico de estilo */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+    10. TEMA CLARO Y OSCURO CON VARIABLES CSS
+    2. COLORES EN OKLCH → oklch(luminosidad croma matiz)
+        luminosidad: 0 (negro) a 1 (blanco)
+        croma: intensidad del color (0 = gris)
+        matiz: ángulo 0–360 (27 ≈ rojo, 85 ≈ dorado, 260 ≈ azul)
+    El tema se cambia con el atributo data-theme del <html>.
+    ============================================================ */
+:root, [data-theme="dark"] {
+    --bg:      oklch(0.18 0.02 260);
+    --surface: oklch(0.24 0.03 260);
+    --text:    oklch(0.94 0.01 90);
+    --muted:   oklch(0.72 0.02 260);
+    --gold:    oklch(0.80 0.14 85);
+    --red:     oklch(0.60 0.22 27);
+    --border:  oklch(0.38 0.03 260);
+}
+[data-theme="light"] {
+    --bg:      oklch(0.95 0.005 250);
+    --surface: oklch(0.99 0.003 250);
+    --text:    oklch(0.22 0.03 260);
+    --muted:   oklch(0.45 0.03 260);
+    --gold:    oklch(0.52 0.13 75);
+    --red:     oklch(0.50 0.21 27);
+    --border:  oklch(0.85 0.01 250);
+}
+body { background: var(--bg); color: var(--text); transition: background .3s, color .3s; }
+
+/* ============================================================
+    3. GRADIENTE LINEAL APLICADO A TEXTO
+    Se pinta el degradado como fondo, se recorta con la forma
+    de las letras (background-clip) y se hace transparente el texto.
+    4. EFECTO DE TEXTO: drop-shadow = brillo alrededor de las letras.
+    ============================================================ */
+.titulo-degradado {
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgb(255 180 0 / 0.35));
+}
+/* 4. Otro efecto de texto: text-shadow */
+.titulo-sombra { text-shadow: 2px 2px 0 var(--red), 4px 4px 8px rgb(0 0 0 / 0.4); }
+
+/* ============================================================
+    1. COLORES RGB Y TRANSPARENCIA
+    rgb(rojo verde azul / alfa) → alfa 0 = invisible, 1 = opaco
+    ============================================================ */
+.hero {
+    background:
+    radial-gradient(circle at 50% 0%, rgb(200 30 30 / 0.30), transparent 60%),
+    linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15));
+}
+.cristal { background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.2); }
+
+/* Muestras de color para la sección de paleta */
+.muestra { height: 4rem; border-radius: 0.5rem; border: 1px solid var(--border); }
+.rgb-100 { background: rgb(200 30 30); }
+.rgb-60  { background: rgb(200 30 30 / 0.6); }
+.rgb-25  { background: rgb(200 30 30 / 0.25); }
+.ok-1 { background: oklch(0.60 0.22 27); }   /* rojo */
+.ok-2 { background: oklch(0.80 0.14 85); }   /* oro */
+.ok-3 { background: oklch(0.55 0.15 260); }  /* azul ultramarino */
+
+/* ============================================================
+    6. TABLAS: formato y adaptación a pantallas estrechas
+    El contenedor con overflow-x: auto permite deslizar la tabla
+    en móvil en vez de romper la página.
+    ============================================================ */
+.tabla-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 28rem; }
+th, td { padding: 0.75rem 1rem; text-align: left; }
+thead { background: var(--surface); color: var(--gold); }
+tbody tr { border-top: 1px solid var(--border); }
+tbody tr:nth-child(even) { background: rgb(128 128 128 / 0.07); }
+
+/* 5. Ajuste de los iconos Material Symbols */
+.material-symbols-outlined { vertical-align: middle; }
