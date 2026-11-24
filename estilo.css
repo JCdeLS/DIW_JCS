@@ -33,7 +33,7 @@ body.dark-mode{
     --tarjeta: oklch(0.27 0.03 260);
     --texto: oklch(0.95 0 0);
     --acento: oklch(0.75 0.15 85); 
-    --barra_nav: oklch(0.44 0.26 272); 
+    --barra_nav: oklch(48.191% 0.13059 263.46); 
 }
 
 
@@ -121,6 +121,7 @@ table {
     font-family: "Crimson Text", serif;
     width: 100%;
     min-width: 300px; 
+    overflow-x: auto; 
 }
 
 th, td { 
@@ -193,7 +194,8 @@ footer {
 main {
     max-width: 90%; 
     margin: 0 auto;
-    padding: 1rem; 
+    padding: 1rem;
+    padding-bottom: 5rem; 
     transition: padding-left var(--tiempo_trans), opacity var(--tiempo_trans);
 }
 
@@ -209,6 +211,36 @@ tr:first-child{
     color: var(--acento);
 }
 
+tr:last-child{
+    background-color: var(--barra_nav);
+    height: 40px;
+}
+
+#test::first-letter{
+    font-family: "Georgia", serif; 
+    font-size: 4rem;             
+    font-weight: bold;
+    float: left;                 
+    line-height: 1;              
+    margin-right: 12px;          
+    padding: 4px 8px;            
+    color: #8B4513;              
+    background-color: #FDF5E6;   
+    border: 2px solid #8B4513;   
+    border-radius: 4px;
+}
+
+#test::first-line{
+    font-style: italic;
+}
+
+#titulo{
+    padding-top: 5rem;
+}
+
+/*#test::first-line{
+    font-style: italic;
+}*/
 /* Posible tamaño para pantallas pequeñas? 
 @media screen and (max-height: 450px) {
   .sidenav {padding-top: 15px;}

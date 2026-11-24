@@ -26,4 +26,5 @@ window.addEventListener('pagehide', () => {
   document.querySelector("header").style.opacity = 1;
   document.querySelector("main").style.opacity = 1;
   document.querySelector("footer").style.opacity = 1;
+  document.body.classList.toggle('no-scroll');
 });
