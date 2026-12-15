@@ -70,16 +70,16 @@ body.no-scroll {
 
 .seccion {
     font-family: "Crimson Text", serif;
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-size: 1.8rem;
+    font-weight: 700;
     font-style: italic;
     color: var(--acento);
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-h3 {
+main h3 {
     font-family: "Crimson Text", serif;
-    font-weight: 1000;
+    font-size: 1.4rem;
     font-style: normal;
     color: var(--acento);
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
@@ -109,12 +109,12 @@ p {
     vertical-align: text-bottom; 
 }
 
-.tarjeta { 
+#tarjeta { 
     background-color: var(--tarjeta); 
     padding: 1rem; 
     border-radius: 8px; 
+    overflow: hidden;
 }
-
 
 table { 
     border-collapse: collapse; 
@@ -185,17 +185,12 @@ footer {
     color: #f1f1f1;
 }
 
-/*.sidenav a:visited {
-    color: #00ff37;
-}*/
-
-
 /* Estilo del main */
 main {
     max-width: 90%; 
     margin: 0 auto;
     padding: 1rem;
-    padding-bottom: 5rem; 
+    padding: 5.5rem 1rem 5rem;
     transition: padding-left var(--tiempo_trans), opacity var(--tiempo_trans);
 }
 
@@ -216,7 +211,7 @@ tr:last-child{
     height: 40px;
 }
 
-#test::first-letter{
+#novedad::first-letter{
     font-family: "Georgia", serif; 
     font-size: 4rem;             
     font-weight: bold;
@@ -230,19 +225,121 @@ tr:last-child{
     border-radius: 4px;
 }
 
-#test::first-line{
+#novedad::first-line{
     font-style: italic;
 }
 
-#titulo{
-    padding-top: 5rem;
+#form-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
 }
 
-/*#test::first-line{
-    font-style: italic;
-}*/
-/* Posible tamaño para pantallas pequeñas? 
-@media screen and (max-height: 450px) {
-  .sidenav {padding-top: 15px;}
-  .sidenav a {font-size: 18px;}
-}*/
+#form-group {
+    color: black;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+main input, main textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+#submit{
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--acento);
+    color: var(--texto);
+    font-family: "Crimson Text", serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#titulo-pagina{
+    font-family: "Crimson Text", serif;
+    font-size: 2rem;
+    font-weight: 700;
+    padding-bottom: 3rem;
+    text-decoration: underline;
+    color: var(--acento);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+div.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+figure.foto-galeria {
+    margin: 0;
+    border: 1px solid #ccc;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    background-color: #fafafa;
+    transition: border-color 0.3s;
+}
+
+figure.foto-galeria:hover {
+    border: 1px solid #777;
+}
+
+figure.foto-galeria a {
+    width: 100%;
+    display: block;
+}
+
+figure.foto-galeria img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+figure.foto-galeria figcaption {
+    padding: 15px;
+    text-align: center;
+    color: black;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.imagen-filtro {
+    margin: 40px auto;
+}
+
+.imagen-filtrada {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    filter: grayscale(80%) contrast(120%);
+    border-radius: 8px;
+}
+
+.seccion-video {
+    margin: 40px auto;
+}
+
+video {
+    max-width: 600px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}

@@ -1,5 +1,89 @@
-<body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imágenes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=arrow_back,dark_mode" rel="stylesheet"/>
+    <!-- Importar hoja de estilos CSS -->
+    <link rel="stylesheet" href="../estilo.css"/>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="../scripts/btn_atras.js" defer></script>
-    <h1>Unidades Individuales</h1>
-    <button id="btn_atras">Atrás</button>
+    <script src="../scripts/modo_oscuro.js" defer></script>
+    
+    
+</head>
+<body>
+    <!-- Barra superior -->
+    <header>
+        <ul class="barra-superior">
+            <button id="btn_atras" type="button">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <li>
+                <button id="cambiar-tema" class="boton-tema" type="button">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                </button>
+            </li>
+        </ul>
+    </header>
+    <script src="../scripts/btn_atras.js" defer></script>
+    <main>
+        <h1 id="titulo-pagina">Galería de Imágenes</h1>
+
+        <div class="galeria">
+            <figure class="foto-galeria">
+                <a target="_blank" href="../imagenes/caja-inicio.jpg">
+                    <img src="../imagenes/caja-inicio.jpg" alt="Caja Inicio" width="600" height="400">
+                </a>
+                <figcaption>Caja Inicio Kill Team</figcaption>
+            </figure>
+
+            <figure class="foto-galeria">
+                <a target="_blank" href="../imagenes/pintura.jpg">
+                    <img src="../imagenes/pintura.jpg" alt="Pintura" width="600" height="400">
+                </a>
+                <figcaption>Pintura para miniaturas</figcaption>
+            </figure>
+
+            <figure class="foto-galeria">
+                <a target="_blank" href="../imagenes/tanque.jpg">
+                    <img src="../imagenes/tanque.jpg" alt="Tanque" width="600" height="400">
+                </a>
+                <figcaption>Tanque Imperial</figcaption>
+            </figure>
+
+            <figure class="foto-galeria">
+                <a target="_blank" href="../imagenes/ultra.jpg">
+                    <img src="../imagenes/ultra.jpg" alt="Ultramarines" width="600" height="400">
+                </a>
+                <figcaption>Escuadra Ultramarines</figcaption>
+            </figure>
+            <figure class="foto-galeria">
+                <a target="_blank" href="../imagenes/reglas.jpg">
+                    <img src="../imagenes/reglas.jpg" alt="Reglas" width="600" height="400">
+                </a>
+                <figcaption>Libro de Reglas</figcaption>
+            </figure>
+
+            <figure class="foto-galeria">
+                <a target="_blank" href="../imagenes/angeles.jpg">
+                    <img src="../imagenes/angeles.jpg" alt="Ángeles" width="600" height="400">
+                </a>
+                <figcaption>Marines: Ángeles Sangrientos</figcaption>
+            </figure>
+
+        </div>
+        <div class="imagen-filtro">
+            <img class="imagen-filtrada" src="../imagenes/logo.png" alt="Logo Warhammer">
+        </div>
+
+        <div class="seccion-video">
+            <h2>Vídeo</h2>
+            <video controls>
+            <source src="../imagenes/A_Full_Moon_Checkup_(1222028_-_Landsatlunarcalibration_2026).webm" type="video/webm">
+            Tu navegador no soporta la etiqueta de vídeo HTML5.
+            </video>
+        </div>
+    </main>
 </body>

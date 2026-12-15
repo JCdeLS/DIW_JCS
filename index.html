@@ -10,9 +10,10 @@
   <!-- Importar hoja de estilos CSS -->
   <link rel="stylesheet" href="estilo.css">
     <!-- Importación de TailwindCSS -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
   <script src="./scripts/modo_oscuro.js" defer></script>
   <script src="./scripts/nav.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
 </head>
 
 
@@ -22,7 +23,7 @@
     <a href="./Paginas/novedades.html"><b>Novedades</b></a>
     <a href="./Paginas/pregens.html"><b>Ejercitos Pregenerados</b></a>
     <a href="./Paginas/unidades.html"><b>Unidades</b></a>
-    <a href="./Paginas/historia.html"><b>Historia</b></a>
+    <a href="./Paginas/contacto.html"><b>Contacto</b></a>
   </div> 
   <header>
     <!-- Barra superior -->
@@ -50,15 +51,15 @@
       <h2 class="seccion">Ejercitos pregenerados</h2>
       <!-- Grid en columnas con Tailwind: "grid grid-cols-1 sm:grid-cols-3 gap-4" -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4">
-        <div class="tarjeta">
+        <div id="tarjeta">
           <h3>Adeptus Astartes</h3>
           <p><span class="material-symbols-outlined">token</span>  Los hijos del Emperador</p>
         </div>
-        <div class="tarjeta">
+        <div id="tarjeta">
           <h3>Adeptus Custodes</h3>
           <p><span class="material-symbols-outlined">token</span>  Los defensores del Trono Dorado</p>
         </div>
-        <div class="tarjeta">
+        <div id="tarjeta">
           <h3>Adeptus Sororitas</h3>
           <p><span class="material-symbols-outlined">token</span>  El brazo armado de la Iglesia</p>
         </div>
