@@ -1,105 +1,248 @@
-/* Modern Reset básico de estilo */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css?family=Crimson+Text:400,600,700&effect=fire');
 
-* {
-  margin: 0;
-}
-
-body {
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
+/* Reseteo CSS */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
 img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
+    display: block;
+    max-width: 100%;
 }
 
 input, button, textarea, select {
-  font: inherit;
+    font: inherit;
 }
 
 p, h1, h2, h3, h4, h5, h6 {
-  overflow-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
-/* ============================================================
-    10. TEMA CLARO Y OSCURO CON VARIABLES CSS
-    2. COLORES EN OKLCH → oklch(luminosidad croma matiz)
-        luminosidad: 0 (negro) a 1 (blanco)
-        croma: intensidad del color (0 = gris)
-        matiz: ángulo 0–360 (27 ≈ rojo, 85 ≈ dorado, 260 ≈ azul)
-    El tema se cambia con el atributo data-theme del <html>.
-    ============================================================ */
-:root, [data-theme="dark"] {
-    --bg:      oklch(0.18 0.02 260);
-    --surface: oklch(0.24 0.03 260);
-    --text:    oklch(0.94 0.01 90);
-    --muted:   oklch(0.72 0.02 260);
-    --gold:    oklch(0.80 0.14 85);
-    --red:     oklch(0.60 0.22 27);
-    --border:  oklch(0.38 0.03 260);
+/* Modo claro on RGB */
+:root {
+    --fondo: rgb(233, 231, 231);
+    --tarjeta: rgb(255, 255, 255);
+    --texto: rgb(22, 22, 22);
+    --acento: rgb(187, 9, 22); 
+    --barra_nav: rgb(141, 129, 232);   
+    --tiempo_trans: 0.5s;
 }
-[data-theme="light"] {
-    --bg:      oklch(0.95 0.005 250);
-    --surface: oklch(0.99 0.003 250);
-    --text:    oklch(0.22 0.03 260);
-    --muted:   oklch(0.45 0.03 260);
-    --gold:    oklch(0.52 0.13 75);
-    --red:     oklch(0.50 0.21 27);
-    --border:  oklch(0.85 0.01 250);
-}
-body { background: var(--bg); color: var(--text); transition: background .3s, color .3s; }
 
-/* ============================================================
-    3. GRADIENTE LINEAL APLICADO A TEXTO
-    Se pinta el degradado como fondo, se recorta con la forma
-    de las letras (background-clip) y se hace transparente el texto.
-    4. EFECTO DE TEXTO: drop-shadow = brillo alrededor de las letras.
-    ============================================================ */
-.titulo-degradado {
-    background: linear-gradient(90deg, var(--gold), var(--red));
-    -webkit-background-clip: text;
+/* Modo oscuro con OKLCH */
+body.dark-mode{
+    --fondo: oklch(0.2 0.02 260);
+    --tarjeta: oklch(0.27 0.03 260);
+    --texto: oklch(0.95 0 0);
+    --acento: oklch(0.75 0.15 85); 
+    --barra_nav: oklch(48.191% 0.13059 263.46); 
+}
+
+
+body { 
+    background-color: var(--fondo); 
+    color: var(--texto); 
+}
+body.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Texto de título con degradado (la intención era que pareciese que el subtítulo está quemando el título */
+.titulo {
+    font-family: "Crimson Text", serif;
+    font-size: 3rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 4px;
+    background: linear-gradient(to top, gold, rgb(224, 170, 21), red);
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 12px rgb(255 180 0 / 0.35));
 }
-/* 4. Otro efecto de texto: text-shadow */
-.titulo-sombra { text-shadow: 2px 2px 0 var(--red), 4px 4px 8px rgb(0 0 0 / 0.4); }
 
-/* ============================================================
-    1. COLORES RGB Y TRANSPARENCIA
-    rgb(rojo verde azul / alfa) → alfa 0 = invisible, 1 = opaco
-    ============================================================ */
-.hero {
-    background:
-    radial-gradient(circle at 50% 0%, rgb(200 30 30 / 0.30), transparent 60%),
-    linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15));
+.subtitulo {
+    font-family: "Crimson Text", serif;
+    font-size: 1rem;
+    font-weight: 1200;
+    font-style: normal;
+    letter-spacing: 2px;
+    background-clip: text;
+    color: transparent;
 }
-.cristal { background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.2); }
 
-/* Muestras de color para la sección de paleta */
-.muestra { height: 4rem; border-radius: 0.5rem; border: 1px solid var(--border); }
-.rgb-100 { background: rgb(200 30 30); }
-.rgb-60  { background: rgb(200 30 30 / 0.6); }
-.rgb-25  { background: rgb(200 30 30 / 0.25); }
-.ok-1 { background: oklch(0.60 0.22 27); }   /* rojo */
-.ok-2 { background: oklch(0.80 0.14 85); }   /* oro */
-.ok-3 { background: oklch(0.55 0.15 260); }  /* azul ultramarino */
+.seccion {
+    font-family: "Crimson Text", serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--acento);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
 
-/* ============================================================
-    6. TABLAS: formato y adaptación a pantallas estrechas
-    El contenedor con overflow-x: auto permite deslizar la tabla
-    en móvil en vez de romper la página.
-    ============================================================ */
-.tabla-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.5rem; }
-table { border-collapse: collapse; width: 100%; min-width: 28rem; }
-th, td { padding: 0.75rem 1rem; text-align: left; }
-thead { background: var(--surface); color: var(--gold); }
-tbody tr { border-top: 1px solid var(--border); }
-tbody tr:nth-child(even) { background: rgb(128 128 128 / 0.07); }
+h3 {
+    font-family: "Crimson Text", serif;
+    font-weight: 1000;
+    font-style: normal;
+    color: var(--acento);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
 
-/* 5. Ajuste de los iconos Material Symbols */
-.material-symbols-outlined { vertical-align: middle; }
+
+
+.barra-superior {
+    list-style-type: none;
+    margin: 0;
+    padding: 14px 16px;
+    overflow: hidden;
+    background-color: var(--barra_nav);
+}
+
+.barra-superior li {
+    float: right;
+}
+
+p {
+    font-family: "Crimson Text", serif;
+    font-weight: 100;
+    font-style: normal;
+}
+
+.material-symbols-outlined { 
+    vertical-align: text-bottom; 
+}
+
+.tarjeta { 
+    background-color: var(--tarjeta); 
+    padding: 1rem; 
+    border-radius: 8px; 
+}
+
+
+table { 
+    border-collapse: collapse; 
+    font-family: "Crimson Text", serif;
+    width: 100%;
+    min-width: 300px; 
+    overflow-x: auto; 
+}
+
+th, td { 
+    width: 20%;
+    padding: 0.5rem; 
+    text-align: center;
+}
+
+th {
+    font-family: "Crimson Text", serif;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: center;
+    background-color: var(--barra_nav);
+}
+
+tr:nth-child(even) { 
+    background-color:
+    rgba(128, 128, 128, 0.15); 
+}
+
+footer {
+    font-family: "Crimson Text", serif;
+    text-align: right;
+    padding: 10px;
+    background-color: var(--barra_nav);
+    color: var(--texto);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    transition: opacity var(--tiempo_trans);
+}
+
+/* Menu de navegación */
+.sidenav {
+    height: 100%; 
+    width: 0; 
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: var(--barra_nav); 
+    overflow-x: hidden; 
+    padding-top: 15px;
+    transition: var(--tiempo_trans); 
+}
+
+/* Estilo de los enlances */
+.sidenav a {
+    padding: 8px 8px 8px 32px;
+    font-family: "Crimson Text", serif;
+    text-decoration: none;
+    font-size: 25px;
+    color: var(--texto);
+    display: block;
+    transition: 0.3s;
+}
+
+/* Cambio de color con hover */
+.sidenav a:hover {
+    color: #f1f1f1;
+}
+
+/*.sidenav a:visited {
+    color: #00ff37;
+}*/
+
+
+/* Estilo del main */
+main {
+    max-width: 90%; 
+    margin: 0 auto;
+    padding: 1rem;
+    padding-bottom: 5rem; 
+    transition: padding-left var(--tiempo_trans), opacity var(--tiempo_trans);
+}
+
+/* Transición para el header */
+header{
+    transition: opacity var(--tiempo_trans);
+    position: fixed;
+    width: 100%;
+}
+
+tr:first-child{
+    font-size: large;
+    color: var(--acento);
+}
+
+tr:last-child{
+    background-color: var(--barra_nav);
+    height: 40px;
+}
+
+#test::first-letter{
+    font-family: "Georgia", serif; 
+    font-size: 4rem;             
+    font-weight: bold;
+    float: left;                 
+    line-height: 1;              
+    margin-right: 12px;          
+    padding: 4px 8px;            
+    color: #8B4513;              
+    background-color: #FDF5E6;   
+    border: 2px solid #8B4513;   
+    border-radius: 4px;
+}
+
+#test::first-line{
+    font-style: italic;
+}
+
+#titulo{
+    padding-top: 5rem;
+}
+
+/*#test::first-line{
+    font-style: italic;
+}*/
+/* Posible tamaño para pantallas pequeñas? 
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}*/
